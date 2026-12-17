@@ -1,0 +1,81 @@
+{%- extends "basic/layout.html" %}
+
+{%- block css %}
+    <link rel="stylesheet" id="hd-css-light" href="{{ pathto('_static/css/lumen.css', 1) }}" />
+    <link rel="stylesheet" id="hd-css-dark" href="{{ pathto('_static/css/slate.css', 1) }}" media="not all" />
+    <script>
+      (function () {
+        var mode = null;
+        try { mode = localStorage.getItem("hd-mode"); } catch (e) {}
+        if (mode !== "light" && mode !== "dark") {
+          mode = "{{ theme_default_mode }}";
+        }
+        if (mode !== "light" && mode !== "dark") {
+          mode = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-bs-theme", mode);
+        document.getElementById("hd-css-light").media = mode === "light" ? "all" : "not all";
+        document.getElementById("hd-css-dark").media = mode === "dark" ? "all" : "not all";
+      })();
+    </script>
+    <link rel="stylesheet" href="{{ pathto('_static/css/pygments-hotdoc.css', 1) }}" />
+    {%- for css in css_files if 'pygments' not in (css|attr('filename') or css|string) %}
+      {%- if css|attr("filename") %}
+    {{ css_tag(css) }}
+      {%- else %}
+    <link rel="stylesheet" href="{{ pathto(css, 1)|e }}" type="text/css" />
+      {%- endif %}
+    {%- endfor %}
+{%- endblock %}
+
+{%- block scripts %}
+    <script src="{{ pathto('_static/js/bootstrap.bundle.min.js', 1) }}"></script>
+    <script src="{{ pathto('_static/js/theme.js', 1) }}" defer></script>
+    {{- script() }}
+{%- endblock %}
+
+{%- block body_tag %}<body data-bs-spy="scroll" data-bs-target="#hd-toc" data-bs-offset="80" tabindex="0">{% endblock %}
+
+{%- block header %}{% include "navbar.html" %}{% endblock %}
+{%- block relbar1 %}{% endblock %}
+{%- block relbar2 %}{% endblock %}
+
+{%- block content %}
+<div class="container-xxl hd-layout{% if hd_full_width %} hd-full-width{% endif %}">
+  {%- if not theme_nosidebar|tobool and not hd_full_width %}
+  <nav class="hd-sidebar d-none d-lg-block" aria-label="Main">
+    {% include "sidebar.html" %}
+  </nav>
+  {%- endif %}
+  <main class="hd-main" role="main">
+    <div class="body">
+      {% block body %}{% endblock %}
+    </div>
+    {%- if hd_subpages %}
+    <nav class="hd-subpages" aria-label="{{ _('Subpages') }}">
+      <h2 class="h6">{{ _('Subpages:') }}</h2>
+      <ul>
+        {%- for sub in hd_subpages %}
+        <li><a href="{{ sub.link|e }}">{{ sub.title|e }}</a>{% if sub.description %} &mdash; {{ sub.description|e }}{% endif %}</li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    {%- endif %}
+  </main>
+  {%- if display_toc and not hd_full_width %}
+  <aside class="hd-toc" id="hd-toc" aria-label="On this page">
+    {{ toc }}
+  </aside>
+  {%- endif %}
+</div>
+{%- endblock %}
+
+{%- block footer %}
+<footer class="hd-footer">
+  <div class="container-xxl">
+    {%- if show_copyright %}&#169; {{ copyright|e }}.{%- endif %}
+    {%- if last_updated %} {{ _('Last updated on') }} {{ last_updated|e }}.{%- endif %}
+    {%- if show_sphinx %} {% trans %}Created using <a href="https://www.sphinx-doc.org/">Sphinx</a>{% endtrans %} {{ sphinx_version|e }}.{%- endif %}
+  </div>
+</footer>
+{%- endblock %}

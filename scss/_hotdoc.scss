@@ -1,0 +1,282 @@
+// Hotdoc-like layout on top of Bootstrap + Bootswatch.
+$sidebar-width: 17rem;
+$toc-width: 15rem;
+$navbar-offset: 4.5rem;
+
+body { padding-top: $navbar-offset; }
+html { scroll-padding-top: $navbar-offset + 1rem; }
+
+.hd-navbar { min-height: 3.5rem; border-left-width: 0; border-right-width: 0; }
+.hd-navbar .navbar-brand { font-weight: 700; }
+.hd-search { flex: 0 0 auto; width: 10rem; margin-left: 1rem; margin-right: .5rem; transition: width .25s ease; }
+.hd-search:focus-within { width: 20rem; max-width: 40vw; }
+.hd-search .form-control { text-shadow: none; background-color: var(--bs-body-bg); color: var(--bs-body-color); border-color: var(--bs-border-color); }
+
+.hd-layout { display: flex; align-items: flex-start; }
+
+.hd-sidebar {
+  flex: 0 0 $sidebar-width;
+  width: $sidebar-width;
+  position: sticky;
+  top: $navbar-offset;
+  max-height: calc(100vh - #{$navbar-offset});
+  overflow-y: auto;
+  padding: 1rem 1rem 2rem 0;
+  font-size: .9rem;
+  border-right: 1px solid var(--bs-border-color);
+
+  ul { list-style: none; padding-left: 0; margin: 0; }
+  ul ul { padding-left: .9rem; }
+  a {
+    display: block;
+    padding: .2rem .5rem;
+    color: var(--bs-body-color);
+    text-decoration: none;
+    border-radius: var(--bs-border-radius);
+    &:hover { text-decoration: underline; }
+  }
+  li.current > a { font-weight: 700; color: var(--bs-emphasis-color); }
+  .caption { display: none; }
+
+  li.hd-has-children { position: relative; }
+  li.hd-has-children > a { padding-right: 2rem; }
+  .hd-nav-toggle {
+    position: absolute; top: 0; right: .25rem;
+    display: flex; align-items: center; justify-content: center;
+    width: 1.5rem; height: calc(1.5em + .4rem); padding: 0; font: inherit;
+    border: 0; background: transparent; color: inherit; opacity: .7;
+    &::before {
+      content: ""; display: block; width: .45rem; height: .45rem;
+      border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+      transform: translateY(-.1rem) rotate(-45deg); transition: transform .15s;
+    }
+    &[aria-expanded=true]::before { transform: translateY(-.15rem) rotate(45deg); }
+    &:hover { opacity: 1; }
+  }
+}
+
+.hd-main { flex: 1 1 auto; min-width: 0; padding: 1rem 2rem 3rem; }
+
+.hd-toc {
+  flex: 0 0 $toc-width;
+  width: $toc-width;
+  position: sticky;
+  top: $navbar-offset;
+  max-height: calc(100vh - #{$navbar-offset});
+  overflow-y: auto;
+  padding: 1rem 0 2rem 1rem;
+  font-size: .85rem;
+
+  ul { list-style: none; padding-left: 0; margin: 0; }
+  ul ul { padding-left: .8rem; }
+  a { display: block; padding: .15rem .5rem; color: var(--bs-secondary-color); text-decoration: none; border-left: 2px solid transparent; }
+  a:hover { text-decoration: underline; }
+  a.active { color: var(--bs-emphasis-color); border-left-color: var(--bs-link-color); font-weight: 600; }
+}
+
+@include media-breakpoint-down(xl) { .hd-toc { display: none; } }
+@include media-breakpoint-down(lg) {
+  .hd-sidebar { display: none; }
+  .hd-main { padding: 1rem 0 3rem; }
+}
+.hd-sidebar-collapse { display: none; }
+@include media-breakpoint-down(lg) {
+  .hd-sidebar-collapse.show { display: block; padding: 1rem 0; }
+}
+
+
+.hd-footer { border-top: 1px solid var(--bs-border-color); padding: 1.5rem 0; color: var(--bs-secondary-color); font-size: .85rem; }
+
+// Content
+.hd-main {
+  h1, h2, h3, h4 { margin-top: 1.5rem; margin-bottom: .75rem; }
+  h1 { margin-top: 0; }
+  a.headerlink {
+    visibility: hidden; margin-left: .4rem; text-decoration: none;
+    display: inline-block; width: .65em; height: .65em; vertical-align: middle;
+    overflow: hidden; white-space: nowrap; text-indent: 2em;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 fill=%22currentColor%22 class=%22bi bi-link-45deg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M4.715 6.542 3.343 7.914a3 3 0 1 0 4.243 4.243l1.828-1.829A3 3 0 0 0 8.586 5.5L8 6.086a1 1 0 0 0-.154.199 2 2 0 0 1 .861 3.337L6.88 11.45a2 2 0 1 1-2.83-2.83l.793-.792a4 4 0 0 1-.128-1.287z%22/%3E%3Cpath d=%22M6.586 4.672A3 3 0 0 0 7.414 9.5l.775-.776a2 2 0 0 1-.896-3.346L9.12 3.55a2 2 0 1 1 2.83 2.83l-.793.792c.112.42.155.855.128 1.287l1.372-1.372a3 3 0 1 0-4.243-4.243z%22/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 fill=%22currentColor%22 class=%22bi bi-link-45deg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M4.715 6.542 3.343 7.914a3 3 0 1 0 4.243 4.243l1.828-1.829A3 3 0 0 0 8.586 5.5L8 6.086a1 1 0 0 0-.154.199 2 2 0 0 1 .861 3.337L6.88 11.45a2 2 0 1 1-2.83-2.83l.793-.792a4 4 0 0 1-.128-1.287z%22/%3E%3Cpath d=%22M6.586 4.672A3 3 0 0 0 7.414 9.5l.775-.776a2 2 0 0 1-.896-3.346L9.12 3.55a2 2 0 1 1 2.83 2.83l-.793.792c.112.42.155.855.128 1.287l1.372-1.372a3 3 0 1 0-4.243-4.243z%22/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  :is(h1,h2,h3,h4,h5,h6):hover > a.headerlink { visibility: visible; }
+  div.highlight pre, pre.literal-block {
+    @extend .border;
+    @extend .rounded;
+    @extend .overflow-x-auto;
+    padding: .75rem 1rem;
+  }
+  div.highlight { margin-bottom: 1rem; }
+
+  // sphinx-copybutton
+  button.copybtn {
+    top: .5rem;
+    right: .5rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius-sm);
+    background-color: var(--bs-body-bg);
+    color: var(--bs-secondary-color);
+    &.success { border-color: var(--bs-success); color: var(--bs-success); }
+  }
+  .highlight button.copybtn:hover { background-color: var(--bs-tertiary-bg); color: var(--bs-body-color); }
+  .highlight button.copybtn:active { background-color: var(--bs-secondary-bg); }
+  .o-tooltip--left:after { background: var(--bs-emphasis-color); color: var(--bs-body-bg); }
+  code.literal, tt.literal { background: var(--bs-tertiary-bg); padding: .1rem .3rem; border-radius: .25rem; }
+  img { max-width: 100%; height: auto; }
+  table.docutils { @extend .table; @extend .table-bordered; width: auto; }
+  dl.field-list { display: grid; grid-template-columns: max-content auto; }
+  dl.field-list > dt { padding-right: 1rem; }
+  dl.field-list > dd { margin: 0; }
+  dt.sig { font-family: var(--bs-font-monospace); background: var(--bs-tertiary-bg); padding: .3rem .6rem; border-left: 3px solid var(--bs-primary); }
+
+  // GObject API reference (sphinx-gobject-domain), after hotdoc's API pages
+  dl.gobject {
+    margin: 0 0 1.5rem;
+    > dd { margin: .75rem 0 0; }
+    // containers read as headings, like _GstAllocator_
+    &.class, &.interface, &.struct, &.boxed, &.enum, &.flags, &.error {
+      > dt.sig {
+        font-family: var(--bs-body-font-family);
+        font-size: 1.75rem;
+        font-style: italic;
+        background: none;
+        border: 0;
+        border-bottom: 1px solid var(--bs-border-color);
+        padding: .25rem 0;
+        .k { font-size: 1rem; font-style: normal; }
+        .property { font-size: 1rem; font-style: normal; color: var(--bs-secondary-color); }
+      }
+      > dd { margin-left: 0; }
+    }
+  }
+  // Callables: the signature becomes an italic symbol heading above the prototype block
+  dl.gobject.gobject-callable > dt.sig {
+    font-family: var(--bs-body-font-family);
+    font-size: 1.35rem;
+    font-weight: 400;
+    background: none;
+    border: 0;
+    border-top: 1px solid var(--bs-border-color);
+    padding: 1rem 0 0;
+    margin-top: 2rem;
+    > .sig-name { font-size: inherit; font-weight: 400; font-style: italic; }
+  }
+  dl.gobject {
+    margin: 0 0 1rem;
+    dl.gobject { margin-top: 2rem; }
+    > dd { margin: .75rem 0 0; }
+    > dd > .gobject-prototype { margin-bottom: 1rem; padding: 0; max-width: none; }
+    dl.field-list {
+      display: block;
+      margin: 0 0 1rem;
+      overflow: auto;
+      > dt { font-weight: 700; padding: 0 0 .25rem; }
+      > dt.gobject-field-inline { float: left; clear: left; padding: 0 .4rem 0 0; }
+      > dd { margin: 0; padding-bottom: .25rem; }
+      > dd p { margin: 0; }
+      > dt:not(.gobject-field-inline) + dd { margin-bottom: .5rem; }
+      ul.simple { list-style: none; padding: 0; margin: 0; li { margin-bottom: .5rem; } }
+      strong.gobject-param {
+        @extend .font-monospace;
+        @extend .fst-italic;
+        @extend .fw-normal;
+        @extend .bg-body-tertiary;
+        @extend .rounded;
+        font-size: .875em;
+        color: var(--hd-accent, var(--bs-success));
+        padding: .1rem .35rem;
+      }
+    }
+  }
+  dl.gobject a code.xref {
+    font-weight: 400;
+    background: none;
+    padding: 0;
+    color: inherit;
+    font-family: inherit;
+    font-size: 1em;
+  }
+  dl.gobject a.reference { text-decoration: none; }
+  abbr.gobject-annotation {
+    @extend .text-body-secondary;
+    @extend .fst-italic;
+    @extend .text-decoration-none;
+    opacity: 1;
+    border-bottom: 1px dotted currentColor;
+    cursor: help;
+  }
+}
+
+// Subpages list replaces the in-body toctree, as in hotdoc
+.hd-main .toctree-wrapper { display: none; }
+.hd-subpages { margin-top: 2rem; h2 { font-weight: 700; } ul { padding-left: 1.25rem; } }
+
+// Admonitions as Bootstrap alerts
+div.admonition {
+  padding: .75rem 1rem;
+  margin-bottom: 1rem;
+  border: 0;
+  border-left: .3rem solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  background-color: var(--bs-tertiary-bg);
+  p.admonition-title { font-weight: 700; margin-bottom: .25rem; }
+  > :last-child { margin-bottom: 0; }
+  &.note, &.seealso, &.hint { border-left-color: var(--bs-info); }
+  &.tip, &.important { border-left-color: var(--bs-success); }
+  &.warning, &.caution, &.attention { border-left-color: var(--bs-warning); }
+  &.danger, &.error { border-left-color: var(--bs-danger); }
+}
+
+
+// Keep navbar text readable in both Bootswatch themes
+.hd-navbar { .navbar-brand, .nav-link, .btn { text-shadow: none !important; }
+  --bs-navbar-brand-color: var(--bs-body-color);
+  --bs-navbar-brand-hover-color: var(--bs-link-hover-color);
+  --bs-navbar-color: var(--bs-body-color);
+  --bs-navbar-hover-color: var(--bs-link-hover-color);
+  .navbar-nav { --bs-nav-link-color: var(--bs-body-color); --bs-nav-link-hover-color: var(--bs-link-hover-color); }
+  .navbar-brand, .navbar-nav .nav-link { color: var(--bs-body-color) !important; opacity: 1; }
+  .navbar-brand, .nav-link { border-left: 0 !important; border-right: 0 !important; }
+  .navbar-nav .nav-link:hover { color: var(--bs-link-hover-color) !important; }
+  .dropdown-menu { --bs-dropdown-link-color: var(--bs-body-color); --bs-dropdown-link-hover-color: var(--bs-body-color); }
+  .dropdown-item, .dropdown-item:visited { text-shadow: none; color: var(--bs-body-color); }
+  .dropdown-item:hover, .dropdown-item:focus { text-decoration: underline; background-color: transparent; color: var(--bs-body-color); }
+  .hd-theme-toggle { color: var(--bs-body-color) !important; border: 0; box-shadow: none; text-transform: none; padding: .25rem .5rem; }
+  .hd-theme-toggle:hover { color: var(--bs-link-hover-color) !important; margin-top: 0; border-bottom-width: 0; }
+}
+
+// Hotdoc dark palette: light-blue links, green accents
+:root[data-bs-theme=dark] {
+  --bs-body-bg: #272b30;
+  --bs-body-color: #c8c8c8;
+  --bs-link-color: #87cefa;
+  --bs-link-color-rgb: 135, 206, 250;
+  --bs-link-hover-color: #56baf8;
+  --bs-link-hover-color-rgb: 86, 186, 248;
+  --bs-code-color: #62c462;
+  --hd-accent: #62c462;
+
+  .hd-main a, .hd-footer a { color: var(--bs-link-color); }
+  .hd-main a:hover, .hd-footer a:hover { color: var(--bs-link-hover-color); }
+  .hd-main code.literal, .hd-main code { color: var(--bs-code-color); }
+  .hd-main div.highlight pre { background-color: #2d2d2d; border-color: #444; }
+}
+:root { --hd-accent: var(--bs-link-color); }
+.hd-sidebar li.current > a { color: var(--hd-accent); }
+.hd-toc a.active { color: var(--hd-accent); border-left-color: var(--hd-accent); }
+:root[data-bs-theme=dark] .hd-sidebar li.current > a { color: var(--hd-accent); }
+
+// Sidebar links stay neutral (no visited colour); current page is highlighted above
+.hd-sidebar a, .hd-sidebar a:visited { color: var(--bs-body-color); }
+.hd-sidebar a:hover { text-decoration: underline; }
+.hd-sidebar li.current > a, .hd-sidebar li.current > a:visited { color: var(--hd-accent); }
+:root[data-bs-theme=dark] .hd-sidebar a, :root[data-bs-theme=dark] .hd-sidebar a:visited { color: #c8c8c8; }
+:root[data-bs-theme=dark] .hd-sidebar li.current > a, :root[data-bs-theme=dark] .hd-sidebar li.current > a:visited { color: var(--hd-accent); }
+
+// "On this page" links: no visited colour
+.hd-toc a, .hd-toc a:visited { color: var(--bs-secondary-color); }
+.hd-toc a:hover { text-decoration: underline; }
+.hd-toc a.active, .hd-toc a.active:visited { color: var(--hd-accent); }
+:root[data-bs-theme=dark] .hd-toc a, :root[data-bs-theme=dark] .hd-toc a:visited { color: #c8c8c8; }
+:root[data-bs-theme=dark] .hd-toc a.active, :root[data-bs-theme=dark] .hd-toc a.active:visited { color: var(--hd-accent); }
+
