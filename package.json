@@ -1,0 +1,18 @@
+{
+  "name": "sphinx-hotdoc-theme",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build:css": "sass --load-path=node_modules --quiet-deps --no-source-map --silence-deprecation=import,global-builtin,color-functions scss/lumen.scss src/sphinx_hotdoc_theme/theme/hotdoc/static/css/lumen.css --style=compressed && sass --load-path=node_modules --quiet-deps --no-source-map --silence-deprecation=import,global-builtin,color-functions scss/slate.scss src/sphinx_hotdoc_theme/theme/hotdoc/static/css/slate.css --style=compressed",
+    "build:js": "mkdir -p src/sphinx_hotdoc_theme/theme/hotdoc/static/js && cp node_modules/bootstrap/dist/js/bootstrap.bundle.min.js src/sphinx_hotdoc_theme/theme/hotdoc/static/js/",
+    "build": "npm run build:css && npm run build:js && npm run build:fonts",
+    "build:fonts": "mkdir -p src/sphinx_hotdoc_theme/theme/hotdoc/static/fonts && cp node_modules/@fontsource/source-sans-pro/files/source-sans-pro-latin-300-normal.woff2 node_modules/@fontsource/source-sans-pro/files/source-sans-pro-latin-400-normal.woff2 node_modules/@fontsource/source-sans-pro/files/source-sans-pro-latin-400-italic.woff2 node_modules/@fontsource/source-sans-pro/files/source-sans-pro-latin-700-normal.woff2 src/sphinx_hotdoc_theme/theme/hotdoc/static/fonts/"
+  },
+  "devDependencies": {
+    "@fontsource/source-sans-pro": "^5.3.1",
+    "bootstrap": "~5.3.3",
+    "bootstrap-icons": "^1.13.2",
+    "bootswatch": "~5.3.3",
+    "sass": "^1.77.0"
+  }
+}

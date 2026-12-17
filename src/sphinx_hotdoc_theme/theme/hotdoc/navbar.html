@@ -1,0 +1,67 @@
+<nav class="navbar navbar-expand-lg bg-body-tertiary fixed-top hd-navbar">
+  <div class="container-xxl">
+    <a class="navbar-brand" href="{{ pathto(root_doc)|e }}">
+      {%- set show_title = theme_navbar_show_title|tobool or not logo_url -%}
+      {%- if logo_url %}<img src="{{ logo_url|e }}" alt="{{ '' if show_title else (theme_navbar_title or project)|e }}" height="28"{% if show_title %} class="me-2"{% endif %} />{% endif -%}
+      {%- if show_title %}{{ theme_navbar_title or project|e }}{% endif -%}
+    </a>
+    {%- if not hd_full_width %}
+    <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse"
+            data-bs-target="#hd-sidebar-collapse" aria-controls="hd-sidebar-collapse"
+            aria-expanded="false" aria-label="{{ _('Toggle navigation') }}">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    {%- endif %}
+    <ul class="navbar-nav me-auto flex-row align-items-center gap-2 ms-3">
+      {%- for item in (theme_navbar_links or []) %}
+      {%- set title, url, children = (item.title, item.url, item.children) if item is mapping else (item[0], item[1], none) %}
+      {%- if children %}
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">{{ title|e }}</a>
+        <ul class="dropdown-menu">
+          {%- for child in children %}
+          <li><a class="dropdown-item" href="{{ child[1]|e }}">{{ child[0]|e }}</a></li>
+          {%- endfor %}
+        </ul>
+      </li>
+      {%- else %}
+      <li class="nav-item"><a class="nav-link" href="{{ url|e }}">{{ title|e }}</a></li>
+      {%- endif %}
+      {%- endfor %}
+    </ul>
+    {%- if builder != 'singlehtml' %}
+    <form class="hd-search d-none d-md-flex" role="search" action="{{ pathto('search') }}" method="get">
+      <input class="form-control form-control-sm" type="search" name="q" placeholder="{{ _('Search') }}"
+             aria-label="{{ _('Search') }}" autocomplete="off" />
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    {%- endif %}
+    <ul class="navbar-nav flex-row align-items-center gap-2">
+      {%- if hd_repo %}
+      <li class="nav-item">
+        <a class="nav-link hd-repo-link" href="{{ hd_repo.url|e }}" title="{{ hd_repo.name }}" aria-label="{{ hd_repo.name }}">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+            {%- if hd_repo.forge == 'github' %}<path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
+            {%- elif hd_repo.forge == 'gitlab' %}<path d="m15.734 6.1-.022-.058L13.534.358a.57.57 0 0 0-.563-.356.6.6 0 0 0-.328.122.6.6 0 0 0-.193.294l-1.47 4.499H5.025l-1.47-4.5A.572.572 0 0 0 2.47.358L.289 6.04l-.022.057A4.044 4.044 0 0 0 1.61 10.77l.007.006.02.014 3.318 2.485 1.64 1.242 1 .755a.67.67 0 0 0 .814 0l1-.755 1.64-1.242 3.338-2.5.009-.007a4.05 4.05 0 0 0 1.34-4.668Z"/>
+            {%- else %}<path d="M15.698 7.287 8.712.302a1.03 1.03 0 0 0-1.457 0l-1.45 1.45 1.84 1.84a1.223 1.223 0 0 1 1.55 1.56l1.773 1.774a1.224 1.224 0 0 1 1.267 2.025 1.226 1.226 0 0 1-2.002-1.334L8.58 5.963v4.353a1.226 1.226 0 1 1-1.008-.036V5.887a1.226 1.226 0 0 1-.666-1.608L5.093 2.465l-4.79 4.79a1.03 1.03 0 0 0 0 1.457l6.986 6.986a1.03 1.03 0 0 0 1.457 0l6.953-6.953a1.03 1.03 0 0 0 0-1.457"/>{% endif -%}
+          </svg>
+        </a>
+      </li>
+      {%- endif %}
+      <li class="nav-item">
+        <button class="btn btn-sm hd-theme-toggle" type="button" id="hd-theme-toggle"
+                aria-label="{{ _('Toggle light/dark mode') }}" title="{{ _('Toggle light/dark mode') }}">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5a2 2 0 0 0-2 2v.5H.5a.5.5 0 0 0 0 1H1V9a2 2 0 0 0 2 2h1a3 3 0 0 0 3-3 1 1 0 1 1 2 0 3 3 0 0 0 3 3h1a2 2 0 0 0 2-2v-.5h.5a.5.5 0 0 0 0-1H15V7a2 2 0 0 0-2-2h-2a2 2 0 0 0-1.888 1.338A2 2 0 0 0 8 6a2 2 0 0 0-1.112.338A2 2 0 0 0 5 5zm0 1h.941c.264 0 .348.356.112.474l-.457.228a2 2 0 0 0-.894.894l-.228.457C2.356 8.289 2 8.205 2 7.94V7a1 1 0 0 1 1-1"/></svg>
+        </button>
+      </li>
+    </ul>
+  </div>
+</nav>
+{%- if not hd_full_width %}
+<div class="container-xxl d-lg-none">
+  <div class="hd-sidebar-collapse collapse" id="hd-sidebar-collapse">
+    {% include "sidebar.html" %}
+  </div>
+</div>
+{%- endif %}
